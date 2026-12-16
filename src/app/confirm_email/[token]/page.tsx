@@ -7,12 +7,11 @@ import { isNativeError } from "@/lib/types";
 import { ERROR_MESSAGES } from "@/utils/error-messages";
 
 interface Props {
-  params: {
-    token: string;
-  };
+  params: Promise<{ token: string }>;
 }
 
-export default async function ConfirmEmailPage({ params: { token } }: Props) {
+export default async function ConfirmEmailPage({ params }: Props) {
+  const { token } = await params;
   try {
     await customFetch(`${confirmEmailApiUrl}/${token}`);
   } catch (err) {

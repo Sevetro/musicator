@@ -1,12 +1,11 @@
 import { Header, Text } from "@/core-components";
 
 interface PageProps {
-  params: {
-    email: string;
-  };
+  params: Promise<{ email: string }>;
 }
 
-export default function EmailSentPage({ params: { email } }: PageProps) {
+export default async function EmailSentPage({ params }: PageProps) {
+  const { email } = await params;
   const decodedEmail = decodeURIComponent(email);
   return (
     <main className="center flex h-full items-center justify-center">

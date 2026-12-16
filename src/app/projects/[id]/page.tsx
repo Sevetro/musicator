@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useMemo, useState } from "react";
+import { use, useContext, useEffect, useMemo, useState } from "react";
 import { notFound } from "next/navigation";
 
 import { Metronome } from "./_components/metronome";
@@ -18,12 +18,11 @@ import Sampler from "./_components/sampler";
 import { GoToProjectList } from "@/app/_components/go-to-project-list-button";
 
 interface PageProps {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 }
 
 export default function ProjectPage({ params }: PageProps) {
+  const { id } = use(params);
   const { soundBoardsState, setSoundBoardsState } =
     useContext(SoundBoardsContext);
   const { bpm, setBpm } = useContext(MetronomeContext);
@@ -53,7 +52,7 @@ export default function ProjectPage({ params }: PageProps) {
       soundBoardsState,
       bpm,
     };
-    localStorage.setItem(`project${params.id}`, JSON.stringify(newProject));
+    localStorage.setItem(`project${id}`, JSON.stringify(newProject));
   }
 
   function handleCloseTutorial() {
@@ -64,7 +63,7 @@ export default function ProjectPage({ params }: PageProps) {
 
   useEffect(() => {
     const project: Project = JSON.parse(
-      localStorage.getItem(`project${params.id}`) as string,
+      localStorage.getItem(`project${id}`) as string,
     );
     if (project == null) notFound();
     setProjectMetaData({
@@ -73,7 +72,7 @@ export default function ProjectPage({ params }: PageProps) {
     });
     setSoundBoardsState(project.soundBoardsState);
     setBpm(project.bpm);
-  }, [params.id, setBpm, setSoundBoardsState]);
+  }, [id, setBpm, setSoundBoardsState]);
 
   useEffect(() => {
     const showTutorialFlag = localStorage.getItem(showTutorialFlagKey);
