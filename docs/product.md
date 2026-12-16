@@ -46,9 +46,8 @@ Describes current behaviour, read from the code and checked in the browser on 20
 1. Mute only dims the board. A muted board triggers exactly as many notes as an unmuted one, because playback never reads `isMuted`.
 2. A board with a single tile plays it once instead of looping: the tile never stops being active, so the effect does not run again.
 3. Removing the last tile from a board and then pressing play and pause crashes the page (`SoundPicker` reads `sounds[0].note`).
-4. The project id is the last character of the key, so `project10` opens project 0 and React reports duplicate keys.
-5. The project list sorts by `Date.parse` of a localised date. In a Polish browser `16.12.2026` cannot be parsed and `3.12.2026` is read as 12 March.
-6. The tutorial promises a "Tutorial" button that turns it back on. No such button exists.
+4. The project list sorts by `Date.parse` of a localised date. In a Polish browser `16.12.2026` cannot be parsed and `3.12.2026` is read as 12 March.
+5. The tutorial promises a "Tutorial" button that turns it back on. No such button exists.
 
 ## Unused code
 

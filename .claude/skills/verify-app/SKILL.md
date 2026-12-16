@@ -5,7 +5,7 @@ description: Check that Musicator works after a change - types, lint, build and 
 
 # Verify Musicator
 
-1. Run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Lint may show warnings, not errors.
+1. Run `npx tsc --noEmit`, `npm run lint`, `npx playwright test` and `npm run build`. Lint may show warnings, not errors.
 2. Check the routes on a real server. The script starts its own server on port 3988 and stops it:
 
    ```

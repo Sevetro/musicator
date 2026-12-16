@@ -31,7 +31,7 @@ export default function ProjectsListPage() {
             Date.parse(project2.createdAt) - Date.parse(project1.createdAt),
         )
         .map(([key, project]) => {
-          const id = key.at(-1);
+          const id = key.replace("project", "");
           return (
             <li key={id}>
               <div className="mt-2 flex gap-1">

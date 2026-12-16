@@ -10,6 +10,7 @@ Read `docs/product.md` before changing behaviour: vocabulary, how playback works
 - `src/core-components`: shared UI building blocks. `src/composite-components`: larger shared parts.
 - `src/app/projects/[id]`: the sequencer. Boards live in `SoundBoardsContext`, tempo and ticks in `MetronomeContext`, sound in `useTone`. Both providers are in `template.tsx`.
 - `src/db`: Drizzle connection to Postgres (Neon). `src/app/api/health`: readiness check, 503 when the database is unreachable.
+- `e2e`: Playwright tests, run with `npx playwright test`. Each test starts with an empty `localStorage`; the config starts the dev server or reuses a running one.
 
 ## Decisions
 

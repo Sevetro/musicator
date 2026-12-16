@@ -29,6 +29,7 @@
     "tone": "^15.0.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tanstack/eslint-plugin-query": "^5.62.9",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
