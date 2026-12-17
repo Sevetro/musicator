@@ -38,6 +38,7 @@ Read `docs/product.md` before changing behaviour: vocabulary, how playback works
 - Only Next.js loads `.env.local` by itself. Other tools need `process.loadEnvFile(".env.local")`.
 - Use `DATABASE_URL_UNPOOLED` for migrations and `DATABASE_URL` in the app.
 - `next build` fails without `DATABASE_URL`, because it loads `/api/health`. CI sets a placeholder; tests that need a real database will need their own one.
+- GitHub runners have no sound device. Chromium plays anyway, Firefox stays silent, so CI starts a virtual one before the tests (2026-12-17).
 
 ## Known issues
 
