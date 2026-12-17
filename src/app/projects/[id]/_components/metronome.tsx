@@ -47,7 +47,11 @@ export const Metronome = () => {
         </button>
       </div>
 
-      <button className="btn btn-primary mt-1" onClick={handleToggleMetronome}>
+      <button
+        className="btn btn-primary mt-1"
+        aria-label={metronomeActive ? "Pause" : "Play"}
+        onClick={handleToggleMetronome}
+      >
         {metronomeActive ? (
           <PauseIcon width={10} height={10} />
         ) : (

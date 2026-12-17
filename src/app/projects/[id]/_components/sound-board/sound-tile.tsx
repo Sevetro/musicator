@@ -17,6 +17,7 @@ interface SoundTileProps {
     targetTile: DraggableSoundTile,
   ) => void;
   playSound: () => void;
+  previewSound: () => void;
   position: number;
 }
 
@@ -28,6 +29,7 @@ export const SoundTile: FC<SoundTileProps> = ({
   isActive,
   handleDrop,
   playSound,
+  previewSound,
   position,
 }) => {
   const { setMetronomeTicks, metronomeActive, setMetronomeActive } =
@@ -59,7 +61,7 @@ export const SoundTile: FC<SoundTileProps> = ({
     await start();
     setMetronomeActive(false);
     setMetronomeTicks(position);
-    playSound();
+    previewSound();
   }
 
   useEffect(() => {

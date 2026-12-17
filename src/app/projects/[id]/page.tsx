@@ -107,6 +107,7 @@ export default function ProjectPage({ params }: PageProps) {
               key={id}
               boardId={id}
               isActive={board.isActive}
+              isMuted={board.isMuted}
               sounds={[...board.sounds]}
             />
           ))}

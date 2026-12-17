@@ -5,7 +5,10 @@ import { MetronomeContext } from "../_context/metronome-context";
 import { Sound } from "../../_models/sound";
 import { metronomeStep } from "../_constants/metronome-step";
 
-export const useTone = () => {
+// A sudden jump to silence would be heard as a click.
+const muteFadeSeconds = 0.02;
+
+export const useTone = (isMuted = false) => {
   const { bpm } = useContext(MetronomeContext);
   const [synth, setSynth] = useState<Synth<SynthOptions>>();
 
@@ -22,6 +25,12 @@ export const useTone = () => {
   useEffect(() => {
     setSynth(new Synth().toDestination());
   }, []);
+
+  // Turning the volume down, instead of skipping notes, silences a note that is
+  // already playing and lets the board come back in the right place.
+  useEffect(() => {
+    synth?.volume.rampTo(isMuted ? -Infinity : 0, muteFadeSeconds);
+  }, [synth, isMuted]);
 
   return { playSound };
 };

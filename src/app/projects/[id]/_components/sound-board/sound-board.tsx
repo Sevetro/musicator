@@ -13,17 +13,20 @@ export interface SoundBoardProps {
   boardId: number;
   sounds: Sound[];
   isActive: boolean;
+  isMuted: boolean;
 }
 
 export const SoundBoard: FC<SoundBoardProps> = ({
   boardId,
   isActive,
+  isMuted,
   sounds,
 }) => {
   const { metronomeTicks, resetMetronome } = useContext(MetronomeContext);
   const { handleSoundTileDrop, addSoundTile, removeSoundTile } =
     useContext(SoundBoardsContext);
-  const { playSound } = useTone();
+  const { playSound } = useTone(isMuted);
+  const { playSound: previewSound } = useTone();
   const [activeTileId, setActiveTileId] = useState(0);
   const soundTilesContainerRef = useRef<HTMLDivElement>(null);
 
@@ -94,6 +97,7 @@ export const SoundBoard: FC<SoundBoardProps> = ({
               isActive={id === activeTileId}
               handleDrop={handleDrop}
               playSound={() => playSound(sound)}
+              previewSound={() => previewSound(sound)}
               position={returnTilePosition(id)}
             />
           ))}

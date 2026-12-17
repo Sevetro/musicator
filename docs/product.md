@@ -26,6 +26,8 @@ Describes current behaviour, read from the code and checked in the browser on 20
 
 - All boards play at once. Each loops over its own total length (`ticks % boardDuration`), so boards of different lengths drift apart and meet again later. This is intended (owner, 2026-12-16): to make a shorter board wait, add a pause at its end.
 - A tile plays when it becomes active. Each board has its own monophonic Tone.js `Synth`.
+- Mute silences a board at once, also in the middle of a note. The board keeps its position and comes back in time with the others (owner, 2026-12-17).
+- Clicking a tile on a muted board still plays it: mute concerns playback, not editing (owner, 2026-12-17).
 - The button toggles play and pause. Pausing keeps the position. Adding or removing a tile at the end stops playback and rewinds.
 - Clicking a tile stops playback, moves the position to that tile, plays it and copies it into the picker.
 
@@ -43,11 +45,10 @@ Describes current behaviour, read from the code and checked in the browser on 20
 
 ## Confirmed bugs
 
-1. Mute only dims the board. A muted board triggers exactly as many notes as an unmuted one, because playback never reads `isMuted`.
-2. A board with a single tile plays it once instead of looping: the tile never stops being active, so the effect does not run again.
-3. Removing the last tile from a board and then pressing play and pause crashes the page (`SoundPicker` reads `sounds[0].note`).
-4. The project list sorts by `Date.parse` of a localised date. In a Polish browser `16.12.2026` cannot be parsed and `3.12.2026` is read as 12 March.
-5. The tutorial promises a "Tutorial" button that turns it back on. No such button exists.
+1. A board with a single tile plays it once instead of looping: the tile never stops being active, so the effect does not run again.
+2. Removing the last tile from a board and then pressing play and pause crashes the page (`SoundPicker` reads `sounds[0].note`).
+3. The project list sorts by `Date.parse` of a localised date. In a Polish browser `16.12.2026` cannot be parsed and `3.12.2026` is read as 12 March.
+4. The tutorial promises a "Tutorial" button that turns it back on. No such button exists.
 
 ## Unused code
 
